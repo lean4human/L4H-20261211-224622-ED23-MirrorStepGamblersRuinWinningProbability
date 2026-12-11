@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224622-ED23-MirrorStepGamblersRuinWinningProbability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A particle walks on the integer states $0,1,\\ldots,N$ until it first reaches $0$ or $N$. From an interior state $x$ it moves to $x-1$ with probability $q_1$, to $x+1$ with probability $q_2$, and to $N-x$ with probability $p$. When moves lead to the same state, add their probabilities.\n\nGive a closed formula, uniform in $N,x,q_1,q_2,p$, for the probability $f_N(x)$ of reaching $N$ before $0$. Its boundary values are $f_N(0)=0$ and $f_N(N)=1$. Conditioning on the first move gives\n$$f_N(x)=q_1 f_N(x-1)+q_2 f_N(x+1)+p f_N(N-x) \\qquad (0<x<N).$$\n\nThe Lean target seeks one finite expression built from rational constants and the inputs using arithmetic, square roots, powers with exponents $N$, $x$ or $N-x$, and case distinctions testing whether an expression is zero. The same expression must satisfy the boundary values and the recurrence for every admissible choice of parameters.",
+          "title": "Finite-Interval Winning Probability in Mirror-Step Gambler’s Ruin",
+          "value": "A single closed formula for the probability of reaching the right endpoint first, for all finite intervals, starting states and admissible transition probabilities."
+        },
+        "zh": {
+          "statement": "粒子在整数状态 $0,1,\\ldots,N$ 上游走，首次到达 $0$ 或 $N$ 时停止。在内部状态 $x$，粒子分别以概率 $q_1$、$q_2$、$p$ 移至 $x-1$、$x+1$、$N-x$。若几个动作到达同一状态，则将相应概率相加。\n\n求先到达 $N$ 而非 $0$ 的概率 $f_N(x)$，给出一个统一适用于 $N,x,q_1,q_2,p$ 的闭式公式。边界值为 $f_N(0)=0$ 和 $f_N(N)=1$。按第一步的结果分类可得\n$$f_N(x)=q_1 f_N(x-1)+q_2 f_N(x+1)+p f_N(N-x) \\qquad (0<x<N).$$\n\nLean 目标要求给出一个有限表达式。它以有理常数和各输入为基础，允许四则运算、平方根、指数为 $N$、$x$ 或 $N-x$ 的幂，以及按表达式是否为零进行分段。同一个表达式须对所有允许的参数满足边界值和递推式。",
+          "title": "镜像步赌徒破产的有限区间获胜概率",
+          "value": "给出统一的闭式公式，对所有有限区间、起点和满足条件的转移概率求先到达右端点的概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lucy Martinez"
+        ],
+        "locator": "Section Five, opening paragraph on page sixteen, the winning probability part of the future-work question",
+        "path": "README.md",
+        "prior_credit": "Lucy Martinez posed the general formula question and gave the symmetric formula in Section Four. The fixed TruReturing development verifies a finite formula for strictly positive transition probabilities.",
+        "revision": "ea539df95ff2264e09f6a8a0bdd86029d64c921e",
+        "sha256": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725"
+      },
+      "state": "preparing",
+      "target_digest": "dd91adc2cedfae822af69b2aff9728d4b046cb757adfa7e5214c7235f85975df"
+    }
+  }
 }
