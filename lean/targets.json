@@ -24,6 +24,30 @@
           "value": "给出统一的闭式公式，对所有有限区间、起点和满足条件的转移概率求先到达右端点的概率。"
         }
       },
+      "review": {
+        "boundary_cases": "Both absorbing states are included. Either nearest-neighbor weight may vanish. Coincident destinations retain the sum of their weights, and reflection may leave a state unchanged.",
+        "correspondence": {
+          "conclusion": "One function in the stated finite expression class must give the two boundary values and satisfy the first-step recurrence for all admissible lengths, starts and real weights.",
+          "correspondence": "At least one adjacent-step weight is positive. Repeating that move gives a positive uniform chance of absorption within a block of as many steps as the interval length. The difference of two solutions has zero boundary values. Iterating its homogeneous recurrence bounds its magnitude by its maximum magnitude times the probability of surviving the blocks, which tends to zero. This identifies the frozen equations with the winning probability.",
+          "definitions": "The walk stops on first hitting an endpoint. Its interior destinations are the left neighbor, right neighbor and reflection, and the sought quantity is the probability of stopping at the right endpoint.",
+          "hypotheses": "The length is an integer of at least two and the starts in the recurrence are interior integers. The left and right probabilities are nonnegative and the mirror probability lies strictly between zero and one. The weights sum to one.",
+          "reviewer": "site-review-qGsup6RsFvLnBuK-Rse1OiK0-DFrAy3cvs40k3aik9U",
+          "scope": "The target covers the finite-interval winning question. Expected duration has its own boundary problem, and Conjecture Five point One asks for a limit under different weight restrictions. The frozen target specifies the operations allowed in its finite expression class.",
+          "source_statement": "The opening paragraph of Section Five on page sixteen asks for general-weight formulas for winning probability and expected duration. The winning-probability part is the question here."
+        },
+        "dependencies": "The frozen statement uses Mathlib and its local expression-class and recurrence definitions. The paper and fixed Trureturing results supply attribution and context.",
+        "domains": "Natural lengths and starts encode the integer interval. Transition weights, expression values and endpoint probabilities are real numbers.",
+        "evidence": {
+          "audit_sha256": "65ead18841eb3d6115c9bcd95d2c62d2c9e76eb22be5cc951ac051807f594223",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a1252bfde1120d7850dbbcc07857e547b05cb48c7496bf0c5d44cbeb797e327"
+        },
+        "nonvacuity": "There are admissible symmetric, asymmetric and one-sided triples. Length two already admits an interior state to which the recurrence applies.",
+        "preparer": "site-publication-ea539df95ff2264e09f6a8a0bdd86029d64c921e",
+        "reviewer": "site-review-qGsup6RsFvLnBuK-Rse1OiK0-DFrAy3cvs40k3aik9U",
+        "source_sha256": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725",
+        "target_digest": "dd91adc2cedfae822af69b2aff9728d4b046cb757adfa7e5214c7235f85975df"
+      },
       "source": {
         "authors": [
           "Lucy Martinez"
@@ -34,7 +58,7 @@
         "revision": "ea539df95ff2264e09f6a8a0bdd86029d64c921e",
         "sha256": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd91adc2cedfae822af69b2aff9728d4b046cb757adfa7e5214c7235f85975df"
     }
   }
