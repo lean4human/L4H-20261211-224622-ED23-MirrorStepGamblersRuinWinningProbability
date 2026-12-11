@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One witness covers both endpoint values and the cases with either single zero nearest-neighbor weight.",
+      "clause": "uniform-winning-formula",
+      "conclusion": "The same finite expression must satisfy both boundary values and the interior equation for every admissible tuple.",
+      "definitions": "The function takes three real weights and two natural inputs. Fixing the weights and length gives a function from the starting state to a real value.",
+      "dependencies": "The identification with winning probability uses the absorbing boundary problem and the closure definition in this target.",
+      "hypotheses": "The witness is tested at every admissible triple and at every length of at least two, with the recurrence applying at each interior state.",
+      "nonvacuity": "Length two with mirror weight one half and adjacent weights one quarter gives a genuine input with one interior start.",
+      "quantifiers": "The existential quantifier for the function precedes the quantifiers for length and weights. The recurrence then ranges over every interior start.",
+      "scope_and_credit": "The opening paragraph of Section Five on page sixteen attributes the general winning probability question to Lucy Martinez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero tests allow branches in degenerate weight cases. On the interval, the difference exponent is ordinary nonnegative subtraction.",
+      "clause": "finite-expression-operations",
+      "conclusion": "The functions denoted by finite expressions themselves form a closed set and are included in every closed set by induction on expressions.",
+      "definitions": "The constructors are rational constants, five input projections, real arithmetic, square root, the three specified natural exponents and branches on zero.",
+      "dependencies": "Lean uses Mathlib real arithmetic and square root with their total semantics, natural powers and an explicit classical zero-test conditional.",
+      "hypotheses": "A closed set contains the generators and each listed operation result whenever all operands belong to the set.",
+      "nonvacuity": "The generated class contains constants and projections already, before requiring its witness to satisfy the probability equations.",
+      "quantifiers": "The witness belongs to every set of functions closed under the constructors. The same witness is used for all admissible inputs.",
+      "scope_and_credit": "The paper asks for formulas on page sixteen. The frozen topic states its formal interpretation through the finite list of allowed operations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either adjacent weight can vanish individually. Their sum is strictly positive. The recurrence applies at strictly interior states.",
+      "clause": "parameters-and-interior-domain",
+      "conclusion": "The witness must cover the full admissible range, including asymmetry and either single zero adjacent-step weight.",
+      "definitions": "Two real weights describe the adjacent moves and the strictly positive real mirror weight describes the reflection. All three add to one.",
+      "dependencies": "The natural and real domains are quantified directly. The zero cases follow from nonnegativity and the explicit normalization.",
+      "hypotheses": "Length is at least two. Normalization and the strict upper bound on the mirror weight ensure a positive weight for at least one adjacent move.",
+      "nonvacuity": "For length two and mirror weight one half, the remaining half can be split between both sides or assigned entirely to either side.",
+      "quantifiers": "Length and weights are universal. Every natural state strictly between the endpoints is included, exactly the interior integer states of the source.",
+      "scope_and_credit": "Section Four on page eleven defines the moves. Section Five on page sixteen retains the strict mirror-weight range while generalizing the weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflection may coincide with a neighboring destination or with the current state. The sum includes each event with its probability.",
+      "clause": "first-transition-and-mirror-step",
+      "conclusion": "Conditioning on the first move gives the homogeneous recurrence for the probability of hitting the right endpoint first.",
+      "definitions": "The predecessor, successor and reflected state are paired respectively with the left, right and mirror transition weights.",
+      "dependencies": "The recurrence uses the transition law of Section Four and the winning event defined in its probability subsection.",
+      "hypotheses": "An interior state is positive and below the length. The natural subtractions agree with ordinary subtraction and all destinations stay in the interval.",
+      "nonvacuity": "Length two gives a sole interior state with both endpoints as adjacent destinations and with a mirror move back to itself.",
+      "quantifiers": "For each admissible interval and weight triple the equality is required at every strictly interior integer state.",
+      "scope_and_credit": "Equation Fifteen on page eleven gives the symmetric case. The general recurrence follows term by term from the stated transition law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left endpoint receives zero and the right endpoint one. Only the interior states are subject to the transition equation.",
+      "clause": "right-endpoint-and-boundary-values",
+      "conclusion": "The boundary values zero and one give the probabilities of first reaching the right endpoint from the two absorbing states.",
+      "definitions": "A walk started at the lower endpoint has stopped without winning. A walk started at the upper endpoint has already won.",
+      "dependencies": "Section Four stops the walk at the first reached endpoint and gives both boundary values immediately after Equation Fifteen.",
+      "hypotheses": "The lower bound on length ensures distinct endpoints with separate prescribed values.",
+      "nonvacuity": "At the shortest allowed length the endpoints already distinguish the losing and winning outcomes and constrain the interior equation.",
+      "quantifiers": "Both endpoints are evaluated for every admissible length and triple, using the same function as in the interior recurrence.",
+      "scope_and_credit": "These values express the winning event in the probability question. The separate duration problem on page fifteen gives zero at both endpoints.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a1252bfde1120d7850dbbcc07857e547b05cb48c7496bf0c5d44cbeb797e327",
+  "repository": "lean4human/L4H-20261211-224622-ED23-MirrorStepGamblersRuinWinningProbability",
+  "reviewer_operation": "site-review-qGsup6RsFvLnBuK-Rse1OiK0-DFrAy3cvs40k3aik9U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paragraph on page sixteen, the model and boundaries on page eleven, and the distinct duration problem on page fifteen identify the winning-probability subquestion. The clauses cover the uniform formula witness, the finite expression class, the full parameter domain, the interior first-step equation and both endpoint values. Absorption and uniqueness of this boundary problem identify the witness with the winning probability for all allowed weights.",
+  "source_digest": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725",
+  "target_id": "proposition"
+}

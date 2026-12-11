@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Give a closed formula, uniform in $N,x,q_1,q_2,p$, for the probability $f_N(x)$ of reaching $N$ before $0$.",
+      "id": "uniform-winning-formula",
+      "lean_fragment": "∃ F : Formula, (∀ C : Set Formula, closed C → F ∈ C) ∧\n    ∀ (N : ℕ) (q₁ q₂ p : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target seeks one finite expression built from rational constants and the inputs using arithmetic, square roots, powers with exponents $N$, $x$ or $N-x$, and case distinctions testing whether an expression is zero.",
+      "id": "finite-expression-operations",
+      "lean_fragment": "let Formula := ℝ → ℝ → ℝ → ℕ → ℕ → ℝ\n  let combine (op : ℝ → ℝ → ℝ) (f g : Formula) : Formula :=\n    fun q₁ q₂ p N x => op (f q₁ q₂ p N x) (g q₁ q₂ p N x)\n  let squareRoot (f : Formula) : Formula :=\n    fun q₁ q₂ p N x => Real.sqrt (f q₁ q₂ p N x)\n  let power (exponent : ℕ → ℕ → ℕ) (f : Formula) : Formula :=\n    fun q₁ q₂ p N x => f q₁ q₂ p N x ^ exponent N x\n  let ifZero (test whenZero whenNonzero : Formula) : Formula :=\n    fun q₁ q₂ p N x =>\n      @ite ℝ (test q₁ q₂ p N x = 0) (Classical.propDecidable _)\n        (whenZero q₁ q₂ p N x) (whenNonzero q₁ q₂ p N x)\n  let closed (C : Set Formula) : Prop :=\n    (∀ r : ℚ, ((fun _ _ _ _ _ => (r : ℝ)) : Formula) ∈ C) ∧\n    ((fun q₁ _ _ _ _ => q₁) : Formula) ∈ C ∧\n    ((fun _ q₂ _ _ _ => q₂) : Formula) ∈ C ∧\n    ((fun _ _ p _ _ => p) : Formula) ∈ C ∧\n    ((fun _ _ _ N _ => (N : ℝ)) : Formula) ∈ C ∧\n    ((fun _ _ _ _ x => (x : ℝ)) : Formula) ∈ C ∧\n    (∀ f g : Formula, f ∈ C → g ∈ C →\n      combine (· + ·) f g ∈ C ∧\n      combine (· - ·) f g ∈ C ∧\n      combine (· * ·) f g ∈ C ∧\n      combine (· / ·) f g ∈ C) ∧\n    (∀ f : Formula, f ∈ C →\n      squareRoot f ∈ C ∧\n      power (fun N _ => N) f ∈ C ∧\n      power (fun _ x => x) f ∈ C ∧\n      power (fun N x => N - x) f ∈ C) ∧\n    (∀ test whenZero whenNonzero : Formula,\n      test ∈ C → whenZero ∈ C → whenNonzero ∈ C →\n      ifZero test whenZero whenNonzero ∈ C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N$ be any integer with $N\\ge 2$ and let the starting state $x$ be any integer with $0<x<N$. The transition probabilities are real and satisfy $q_1,q_2\\ge 0$, $0<p<1$, and $q_1+q_2+p=1$. The cases $q_1=0$ and $q_2=0$ are included.",
+      "id": "parameters-and-interior-domain",
+      "lean_fragment": "∀ (N : ℕ) (q₁ q₂ p : ℝ),\n      2 ≤ N → 0 ≤ q₁ → 0 ≤ q₂ → 0 < p → p < 1 → q₁ + q₂ + p = 1 →\n      let f : ℕ → ℝ := F q₁ q₂ p N\n      f 0 = 0 ∧ f N = 1 ∧\n        ∀ x : ℕ, 0 < x → x < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A particle walks on the integer states $0,1,\\ldots,N$ until it first reaches $0$ or $N$. From an interior state $x$ it moves to $x-1$ with probability $q_1$, to $x+1$ with probability $q_2$, and to $N-x$ with probability $p$. When moves lead to the same state, add their probabilities.\n\nGive a closed formula, uniform in $N,x,q_1,q_2,p$, for the probability $f_N(x)$ of reaching $N$ before $0$. Its boundary values are $f_N(0)=0$ and $f_N(N)=1$. Conditioning on the first move gives\n$$f_N(x)=q_1 f_N(x-1)+q_2 f_N(x+1)+p f_N(N-x) \\qquad (0<x<N).$$",
+      "id": "first-transition-and-mirror-step",
+      "lean_fragment": "∀ x : ℕ, 0 < x → x < N →\n          f x = q₁ * f (x - 1) + q₂ * f (x + 1) + p * f (N - x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a closed formula, uniform in $N,x,q_1,q_2,p$, for the probability $f_N(x)$ of reaching $N$ before $0$. Its boundary values are $f_N(0)=0$ and $f_N(N)=1$.",
+      "id": "right-endpoint-and-boundary-values",
+      "lean_fragment": "let f : ℕ → ℝ := F q₁ q₂ p N\n      f 0 = 0 ∧ f N = 1 ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea539df95ff2264e09f6a8a0bdd86029d64c921e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a single finite expression that gives both absorbing boundary values and satisfies the first-step recurrence for every admissible interval and set of probabilities, including cases with one zero neighboring-step probability.",
+      "credit": "Lucy Martinez posed the general formula question and proved a formula for equal left and right probabilities in her 2024 paper. The Trureturing development verifies the finite calculation for strictly positive weights and proves the separate limit conjecture.",
+      "motivation": "The mirror move reflects the particle across the interval. Martinez asks for a formula for the chance of reaching the right endpoint first when the probabilities of the two neighboring moves may differ.",
+      "statement": "A particle walks on the integer states $0,1,\\ldots,N$ until it first reaches $0$ or $N$. From an interior state $x$ it moves to $x-1$ with probability $q_1$, to $x+1$ with probability $q_2$, and to $N-x$ with probability $p$. When moves lead to the same state, add their probabilities.\n\nGive a closed formula, uniform in $N,x,q_1,q_2,p$, for the probability $f_N(x)$ of reaching $N$ before $0$. Its boundary values are $f_N(0)=0$ and $f_N(N)=1$. Conditioning on the first move gives\n$$f_N(x)=q_1 f_N(x-1)+q_2 f_N(x+1)+p f_N(N-x) \\qquad (0<x<N).$$\n\nThe Lean target seeks one finite expression built from rational constants and the inputs using arithmetic, square roots, powers with exponents $N$, $x$ or $N-x$, and case distinctions testing whether an expression is zero. The same expression must satisfy the boundary values and the recurrence for every admissible choice of parameters.",
+      "title": "Finite-Interval Winning Probability in Mirror-Step Gambler’s Ruin"
+    },
+    "zh": {
+      "contribution": "冻结目标要求用一个有限表达式给出两个吸收端点的边值并满足首次转移递推。公式须涵盖所有允许的区间、起点和权重，包括某一侧相邻步概率为零的情形。",
+      "credit": "露西·马丁内斯在二〇二四年的论文中提出一般权重下的公式问题，并给出左右步等概率时的公式。Trureturing 的形式化工作验证了严格正权重下的有限区间计算，并证明了另行提出的极限猜想。",
+      "motivation": "镜像步将粒子移到相对于区间中点对称的位置。露西·马丁内斯提出，当左右两步的概率可以不同时，求先到达右端点的概率公式。",
+      "statement": "粒子在整数状态 $0,1,\\ldots,N$ 上游走，首次到达 $0$ 或 $N$ 时停止。在内部状态 $x$，粒子分别以概率 $q_1$、$q_2$、$p$ 移至 $x-1$、$x+1$、$N-x$。若几个动作到达同一状态，则将相应概率相加。\n\n求先到达 $N$ 而非 $0$ 的概率 $f_N(x)$，给出一个统一适用于 $N,x,q_1,q_2,p$ 的闭式公式。边界值为 $f_N(0)=0$ 和 $f_N(N)=1$。按第一步的结果分类可得\n$$f_N(x)=q_1 f_N(x-1)+q_2 f_N(x+1)+p f_N(N-x) \\qquad (0<x<N).$$\n\nLean 目标要求给出一个有限表达式。它以有理常数和各输入为基础，允许四则运算、平方根、指数为 $N$、$x$ 或 $N-x$ 的幂，以及按表达式是否为零进行分段。同一个表达式须对所有允许的参数满足边界值和递推式。",
+      "title": "镜像步赌徒破产的有限区间获胜概率"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224622-ED23-MirrorStepGamblersRuinWinningProbability",
+  "review_scope": {
+    "boundary_cases": "Both absorbing states are included. Either nearest-neighbor weight may vanish. Coincident destinations retain the sum of their weights, and reflection may leave a state unchanged.",
+    "correspondence": {
+      "conclusion": "One function in the stated finite expression class must give the two boundary values and satisfy the first-step recurrence for all admissible lengths, starts and real weights.",
+      "correspondence": "At least one adjacent-step weight is positive. Repeating that move gives a positive uniform chance of absorption within a block of as many steps as the interval length. The difference of two solutions has zero boundary values. Iterating its homogeneous recurrence bounds its magnitude by its maximum magnitude times the probability of surviving the blocks, which tends to zero. This identifies the frozen equations with the winning probability.",
+      "definitions": "The walk stops on first hitting an endpoint. Its interior destinations are the left neighbor, right neighbor and reflection, and the sought quantity is the probability of stopping at the right endpoint.",
+      "hypotheses": "The length is an integer of at least two and the starts in the recurrence are interior integers. The left and right probabilities are nonnegative and the mirror probability lies strictly between zero and one. The weights sum to one.",
+      "reviewer": "site-review-qGsup6RsFvLnBuK-Rse1OiK0-DFrAy3cvs40k3aik9U",
+      "scope": "The target covers the finite-interval winning question. Expected duration has its own boundary problem, and Conjecture Five point One asks for a limit under different weight restrictions. The frozen target specifies the operations allowed in its finite expression class.",
+      "source_statement": "The opening paragraph of Section Five on page sixteen asks for general-weight formulas for winning probability and expected duration. The winning-probability part is the question here."
+    },
+    "dependencies": "The frozen statement uses Mathlib and its local expression-class and recurrence definitions. The paper and fixed Trureturing results supply attribution and context.",
+    "domains": "Natural lengths and starts encode the integer interval. Transition weights, expression values and endpoint probabilities are real numbers.",
+    "nonvacuity": "There are admissible symmetric, asymmetric and one-sided triples. Length two already admits an interior state to which the recurrence applies.",
+    "preparer": "site-publication-ea539df95ff2264e09f6a8a0bdd86029d64c921e",
+    "reviewer": "site-review-qGsup6RsFvLnBuK-Rse1OiK0-DFrAy3cvs40k3aik9U",
+    "source_sha256": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725",
+    "target_digest": "dd91adc2cedfae822af69b2aff9728d4b046cb757adfa7e5214c7235f85975df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lucy Martinez"
+    ],
+    "locator": "Section Five, opening paragraph on page sixteen, the winning probability part of the future-work question",
+    "path": "README.md",
+    "prior_credit": "Lucy Martinez posed the general formula question and gave the symmetric formula in Section Four. The fixed TruReturing development verifies a finite formula for strictly positive transition probabilities.",
+    "revision": "ea539df95ff2264e09f6a8a0bdd86029d64c921e",
+    "sha256": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725"
+  },
+  "source_digest": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725",
+  "sources": {
+    "README.md": {
+      "sha256": "adfb38f112d04e675bc2c26a88d6ae2cad1ee307ea944dd7f888fec7028f5725"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Formula := ℝ → ℝ → ℝ → ℕ → ℕ → ℝ\n  let combine (op : ℝ → ℝ → ℝ) (f g : Formula) : Formula :=\n    fun q₁ q₂ p N x => op (f q₁ q₂ p N x) (g q₁ q₂ p N x)\n  let squareRoot (f : Formula) : Formula :=\n    fun q₁ q₂ p N x => Real.sqrt (f q₁ q₂ p N x)\n  let power (exponent : ℕ → ℕ → ℕ) (f : Formula) : Formula :=\n    fun q₁ q₂ p N x => f q₁ q₂ p N x ^ exponent N x\n  let ifZero (test whenZero whenNonzero : Formula) : Formula :=\n    fun q₁ q₂ p N x =>\n      @ite ℝ (test q₁ q₂ p N x = 0) (Classical.propDecidable _)\n        (whenZero q₁ q₂ p N x) (whenNonzero q₁ q₂ p N x)\n  let closed (C : Set Formula) : Prop :=\n    (∀ r : ℚ, ((fun _ _ _ _ _ => (r : ℝ)) : Formula) ∈ C) ∧\n    ((fun q₁ _ _ _ _ => q₁) : Formula) ∈ C ∧\n    ((fun _ q₂ _ _ _ => q₂) : Formula) ∈ C ∧\n    ((fun _ _ p _ _ => p) : Formula) ∈ C ∧\n    ((fun _ _ _ N _ => (N : ℝ)) : Formula) ∈ C ∧\n    ((fun _ _ _ _ x => (x : ℝ)) : Formula) ∈ C ∧\n    (∀ f g : Formula, f ∈ C → g ∈ C →\n      combine (· + ·) f g ∈ C ∧\n      combine (· - ·) f g ∈ C ∧\n      combine (· * ·) f g ∈ C ∧\n      combine (· / ·) f g ∈ C) ∧\n    (∀ f : Formula, f ∈ C →\n      squareRoot f ∈ C ∧\n      power (fun N _ => N) f ∈ C ∧\n      power (fun _ x => x) f ∈ C ∧\n      power (fun N x => N - x) f ∈ C) ∧\n    (∀ test whenZero whenNonzero : Formula,\n      test ∈ C → whenZero ∈ C → whenNonzero ∈ C →\n      ifZero test whenZero whenNonzero ∈ C)\n  ∃ F : Formula, (∀ C : Set Formula, closed C → F ∈ C) ∧\n    ∀ (N : ℕ) (q₁ q₂ p : ℝ),\n      2 ≤ N → 0 ≤ q₁ → 0 ≤ q₂ → 0 < p → p < 1 → q₁ + q₂ + p = 1 →\n      let f : ℕ → ℝ := F q₁ q₂ p N\n      f 0 = 0 ∧ f N = 1 ∧\n        ∀ x : ℕ, 0 < x → x < N →\n          f x = q₁ * f (x - 1) + q₂ * f (x + 1) + p * f (N - x)\n",
+    "state": "preparing",
+    "target_digest": "dd91adc2cedfae822af69b2aff9728d4b046cb757adfa7e5214c7235f85975df"
+  },
+  "target_id": "proposition"
+}
